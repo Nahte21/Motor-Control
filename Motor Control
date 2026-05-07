@@ -6,10 +6,27 @@ void setup() {
   pinMode(input1, OUTPUT);
   pinMode(input2, OUTPUT);
   pinMode(enable1, OUTPUT);
+  
+  // Example: forward at 50% speed
+  analogWrite(enable1, 128);
+  digitalWrite(input1, HIGH);
+  digitalWrite(input2, LOW);
 }
 
-void loop() {
-  digitalWrite(input1 , HIGH);
-  digitalWrite(input2 , LOW);
-  analogWrite(enable1,255) ;
+// To add direction and speed control:
+void motorStop() {
+  digitalWrite(input1, LOW);
+  digitalWrite(input2, LOW);
+}
+
+void motorForward(int speed) {
+  digitalWrite(input1, HIGH);
+  digitalWrite(input2, LOW);
+  analogWrite(enable1, constrain(speed, 0, 255));
+}
+
+void motorReverse(int speed) {
+  digitalWrite(input1, LOW);
+  digitalWrite(input2, HIGH);
+  analogWrite(enable1, constrain(speed, 0, 255));
 }
